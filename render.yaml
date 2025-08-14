@@ -1,0 +1,14 @@
+
+services:
+  - type: web
+    name: orders-inventory-fastapi
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    autoDeploy: true
+    envVars:
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///./database.db
